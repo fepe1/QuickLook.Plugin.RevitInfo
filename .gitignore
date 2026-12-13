@@ -1,0 +1,21 @@
+# Resultados de compilacion
+bin/
+obj/
+
+# Libreria de QuickLook (build.ps1 la copia desde tu instalacion)
+lib/
+
+# Paquetes generados (se publican en Releases, no en el codigo)
+*.qlplugin
+*.zip
+
+# Archivos de Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+
+# Nunca subir modelos de proyectos
+*.rvt
+*.rfa
+*.rte
+*.rft

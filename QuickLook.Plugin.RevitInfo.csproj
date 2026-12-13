@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <!-- QuickLook corre sobre .NET Framework 4.6.2, asi que el plugin tambien -->
+    <TargetFramework>net462</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>QuickLook.Plugin.RevitInfo</AssemblyName>
+    <RootNamespace>QuickLook.Plugin.RevitInfo</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Permite compilar para .NET Framework sin instalar el "targeting pack" -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Libreria de QuickLook con la interfaz IViewer. build.ps1 la copia a lib\ desde tu instalacion.
+         Private=false: no se empaqueta, porque QuickLook ya la tiene cargada. -->
+    <Reference Include="QuickLook.Common">
+      <HintPath>lib\QuickLook.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
