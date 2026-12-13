@@ -2,6 +2,8 @@
 
 Plugin para [QuickLook](https://github.com/QL-Win/QuickLook) que muestra la **versión de Revit** y otros datos de archivos `.rvt`, `.rfa`, `.rte` y `.rft` con solo presionar **Espacio** en el Explorador de Windows, **sin abrir Revit**.
 
+**¿Cómo saber la versión de revit de un modelo .rvt sin tener que abrirlo?**
+
 ![Vista previa del plugin](docs/captura.png)
 
 ## ¿Para qué sirve?
