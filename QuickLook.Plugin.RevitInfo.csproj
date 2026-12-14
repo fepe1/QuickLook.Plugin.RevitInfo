@@ -9,7 +9,7 @@
     <AssemblyName>QuickLook.Plugin.RevitInfo</AssemblyName>
     <RootNamespace>QuickLook.Plugin.RevitInfo</RootNamespace>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>

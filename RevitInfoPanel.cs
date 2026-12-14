@@ -18,7 +18,7 @@ namespace QuickLook.Plugin.RevitInfo
         {
             var file = new FileInfo(path);
 
-            var root = new Grid { Margin = new Thickness(24) };
+            var root = new Grid { Margin = new Thickness(24), UseLayoutRounding = true };
             root.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
@@ -94,8 +94,27 @@ namespace QuickLook.Plugin.RevitInfo
                     bmp.EndInit();
                     bmp.Freeze();
 
-                    var img = new Image { Source = bmp, Stretch = Stretch.Uniform, MaxWidth = 256, MaxHeight = 256 };
+                    // Tamano nativo: cada pixel de la miniatura = un pixel de pantalla.
+                    // Antes se ampliaba hasta 256 px y por eso se veia borrosa.
+                    var img = new Image
+                    {
+                        Source = bmp,
+                        Stretch = Stretch.Uniform,
+                        StretchDirection = StretchDirection.DownOnly, // solo reduce, nunca amplia
+                        UseLayoutRounding = true,                     // evita medios pixeles
+                        SnapsToDevicePixels = true
+                    };
                     RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+
+                    // Tamano inicial suponiendo pantalla al 100 %
+                    SetNativeSize(img, bmp, 1.0, 1.0);
+
+                    // Al mostrarse, se corrige segun la escala real de Windows (125 %, 150 %...)
+                    img.Loaded += (s, e) =>
+                    {
+                        DpiScale dpi = VisualTreeHelper.GetDpi(img);
+                        SetNativeSize(img, bmp, dpi.DpiScaleX, dpi.DpiScaleY);
+                    };
                     return img;
                 }
                 catch (Exception)
@@ -121,6 +140,17 @@ namespace QuickLook.Plugin.RevitInfo
                     VerticalAlignment = VerticalAlignment.Center
                 }
             };
+        }
+
+        // Ignora los DPI guardados dentro del PNG (a veces 72) y usa los pixeles reales
+        private static void SetNativeSize(Image img, BitmapSource bmp, double scaleX, double scaleY)
+        {
+            const double max = 256;
+            double w = bmp.PixelWidth / scaleX;
+            double h = bmp.PixelHeight / scaleY;
+            double k = Math.Min(1.0, Math.Min(max / w, max / h)); // si es mas grande que 256, se reduce
+            img.Width = w * k;
+            img.Height = h * k;
         }
 
         private static void AddRow(Grid table, string label, string value)
